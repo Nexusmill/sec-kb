@@ -1,0 +1,3 @@
+.adversary/
+__pycache__/
+*.pyc
