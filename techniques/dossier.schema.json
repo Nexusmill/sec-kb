@@ -1,0 +1,238 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SEC-KB technique dossier frontmatter",
+  "type": "object",
+  "required": [
+    "id",
+    "kind",
+    "title",
+    "status",
+    "version",
+    "source",
+    "crosswalks",
+    "tactics",
+    "description",
+    "detection",
+    "mitigation",
+    "references",
+    "training"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^(T\\d{4}(\\.\\d{3})?|CWE-\\d+|CAPEC-\\d+|WSTG-[A-Z]+-\\d+|SWC-\\d+|OWASP-[A-Z]\\d+)$"
+    },
+    "kind": {
+      "enum": [
+        "attack",
+        "weakness",
+        "attack-pattern",
+        "test",
+        "vulnerability-class",
+        "methodology"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "verified",
+        "link-only",
+        "deprecated"
+      ]
+    },
+    "version": {
+      "type": "number"
+    },
+    "licence_tier": {
+      "enum": [
+        "green",
+        "yellow",
+        "red"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "name",
+        "url",
+        "license",
+        "retrieved"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "license": {
+          "type": "string"
+        },
+        "retrieved": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "artifact_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "crosswalks": {
+      "type": "object",
+      "properties": {
+        "cwe": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^CWE-\\d+$"
+          }
+        },
+        "capec": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^CAPEC-\\d+$"
+          }
+        },
+        "owasp": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "wstg": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^WSTG-[A-Z]+-\\d+$"
+          }
+        },
+        "cve_examples": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^CVE-\\d{4}-\\d+$"
+          }
+        }
+      }
+    },
+    "tactics": {
+      "type": "array",
+      "items": {
+        "enum": ["reconnaissance", "resource-development", "initial-access", "execution", "persistence", "privilege-escalation", "defense-evasion", "credential-access", "discovery", "lateral-movement", "collection", "command-and-control", "exfiltration", "impact"]
+      }
+    },
+    "platforms": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "preconditions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "description": {
+      "type": "string",
+      "minLength": 20
+    },
+    "procedure": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tooling": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "detection": {
+      "type": "object",
+      "properties": {
+        "data_sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "queries": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "mitigation": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "worked_example": {
+      "type": "object",
+      "properties": {
+        "lab": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "license": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "training": {
+      "type": "object",
+      "required": [
+        "safe_for_sft"
+      ],
+      "properties": {
+        "safe_for_sft": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}
