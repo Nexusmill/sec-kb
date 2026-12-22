@@ -1,0 +1,66 @@
+{
+ "type": "CLEAR",
+ "commit": "82ca65a89893c561f29dbe54e48c3e9be8b2fb99",
+ "caller": "unknown",
+ "ladder": "ladder=cheap-pair sha=428f0c1c1209",
+ "when": "20261222-113931",
+ "files": {
+  "scripts/ingest_attack.py": {
+   "sha": "3176b9813a49b7f753ee5785bddc81ce4e67f4343200bd3f92a1b72801b76450",
+   "model": "@preset/gate-haiku-55",
+   "verdict": "CLEAR",
+   "when": "20261222-113926",
+   "artifact": ".adversary\\reviews\\gate_20261222-113926.md"
+  },
+  "techniques/dossier.schema.json": {
+   "sha": "63f6ce73555e61863e01a672fefbee55b34acae786d6fd1b9c5e9615738408fa",
+   "model": "@preset/gate-haiku-55",
+   "verdict": "CLEAR",
+   "when": "20261222-113926",
+   "artifact": ".adversary\\reviews\\gate_20261222-113926.md"
+  },
+  "tools/mcp_server.py": {
+   "sha": "b4c1f25e52425a035bf75d06d32397f9807e0b68757b9ca3672bfce30969ad71",
+   "model": "@preset/gate-haiku-55",
+   "verdict": "CLEAR",
+   "when": "20261222-113926",
+   "artifact": ".adversary\\reviews\\gate_20261222-113926.md"
+  },
+  "tools/sec_kb.py": {
+   "sha": "f5b673f497f757041fff4f3f16b00def4585f8a7257b238b7fea678672925ac3",
+   "model": "@preset/gate-haiku-55",
+   "verdict": "CLEAR",
+   "when": "20261222-113926",
+   "artifact": ".adversary\\reviews\\gate_20261222-113926.md"
+  },
+  "tools/validate.py": {
+   "sha": "8864bf69fd852ab2e7a6fb44dc835943f93e8982cf14e2cf664e7325b6559572",
+   "model": "@preset/gate-haiku-55",
+   "verdict": "CLEAR",
+   "when": "20261222-113926",
+   "artifact": ".adversary\\reviews\\gate_20261222-113926.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261222-113926.md": "model: @preset/gate-haiku-55 | provider: anthropic-messages | usage: {'prompt_tokens': 44698, 'completion_tokens': 3512, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=cheap-pair sha=428f0c1c1209 | files: ['.colibri_reviews/tools__sec_kb.py__process__2df037eb.md', 'corpora/LICENCE_TIERS.md', 'curriculum/README.md', 'curriculum/part-a-foundations.md', 'curriculum/part-b-methods.md', 'curriculum/part-c-tracks.md', 'roles/roles-matrix.md', 'roles/workflows.md', 'scripts/ingest_attack.py', 'techniques/SCHEMA.md', 'techniques/dossier.schema.json', 'thesis/criteria.md', 'thesis/template.md', 'tools/catalog.md', 'tools/mcp_server.py', 'tools/sec_kb.py', 'tools/validate.py'] | prompt: gate/adversary-review/haiku-55@3 (langfuse) | caller: unknown\r\n\r\nReviewed every staged file in the diff: the process review `.colibri_reviews/tools__sec_kb.py__process__2df037eb.md`, `corpora/LICENCE_TIERS.md`, `curriculum/README.md`, `curriculum/part-a-foundations.md`, `curriculum/part-b-methods.md`, `curriculum/part-c-tracks.md`, `roles/roles-matrix.md`, `roles/workflows.md`, `scripts/ingest_attack.py`, `techniques/SCHEMA.md`, `techniques/dossier.schema.json`, `thesis/criteria.md`, `thesis/template.md`, `tools/catalog.md`, `tools/mcp_server.py`, `tools/sec_kb.py`, and `tools/validate.py`. For the code files I checked the following. In `ingest_attack.py`, the fail-closed draft guard, stale cleanup, and index loop behave as described. In `mcp_server.py`, the type and option-injection guards, the `--` separator, and the notification and non-dict handling are sound. In `sec_kb.py`, the substring match, `_limit`, and frontmatter parsing hold up. In `validate.py`, the subset checker, the URI format check, and the non-dict detection guard are correct. In `dossier.schema.json`, the tactic enum and patterns match what the code and SCHEMA.md expect. The docs are consistent with the code. The probe results in the process doc depend on a 723-dossier worktree that is not in this commit, so I did not treat them as findings. I found no concrete, reachable defect in the visible bytes. The only candidates I considered were the lack of a subprocess timeout in `mcp_server.py` and loose type handling in `sec_kb.py` when frontmatter is malformed, and neither has a specific trigger the change makes reachable, so I did not report them.\r\n\r\nVERDICT: CLEAR"
+ },
+ "adjudication": {
+  "denial": "reviews/gate_20261222-070948.md",
+  "outcomes": {
+   "fixed": 1
+  },
+  "detail": ".adversary/adjudications.json"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261222-113926.md": {
+   "embedded": "6ddcec7f4618ade09448510da727540714a191cb0cc9afb2f9fec228b43ef4a7",
+   "disk": "6ddcec7f4618ade09448510da727540714a191cb0cc9afb2f9fec228b43ef4a7"
+  }
+ },
+ "mac_key_created": "2026-12-22T11:39:31",
+ "chain_prior": "GENESIS",
+ "sig_alg": "ed25519",
+ "sig_key_id": "e1d861e41bcdcfec",
+ "sig": "tnQTlfiUcEHVxHx3TwT7mQiGP5b9oskwFy9LlmuazkOSIKBTTL3frBGgOXfeOYP5NySIEw+3vma/cl1sS0DXBw==",
+ "mac": "d5bfc0f68cea11615ae44eef9f375b4abffa7f733a4e4197a3bf705164747305"
+}
