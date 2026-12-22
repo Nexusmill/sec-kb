@@ -1,0 +1,13 @@
+name: validate
+on: [push, pull_request]
+jobs:
+  schema:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install pyyaml
+      # Strict: this workflow ships with the full corpus; --allow-empty is a local-only aid.
+      - run: python tools/validate.py
+      - run: python tools/sec_kb.py --build-index && python tools/sec_kb.py search --tactic execution --json
