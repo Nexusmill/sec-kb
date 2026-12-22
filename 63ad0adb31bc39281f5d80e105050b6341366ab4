@@ -1,0 +1,38 @@
+{
+ "type": "CLEAR",
+ "commit": "63ad0adb31bc39281f5d80e105050b6341366ab4",
+ "caller": "unknown",
+ "ladder": "ladder=cheap-pair sha=428f0c1c1209",
+ "when": "20261222-124944",
+ "files": {
+  ".github/workflows/validate.yml": {
+   "sha": "11070f63d2455aa6fbe49966fdbbf78b3ac13b132ce6e6cf0f36fb934023ee45",
+   "model": "@preset/gate-haiku-55",
+   "verdict": "CLEAR",
+   "when": "20261222-124939",
+   "artifact": ".adversary\\reviews\\gate_20261222-124939.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261222-124939.md": "model: @preset/gate-haiku-55 | provider: anthropic-messages | usage: {'prompt_tokens': 67465, 'completion_tokens': 3331, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=cheap-pair sha=428f0c1c1209 | files: ['.colibri_reviews/.github__workflows__validate.yml__process__11070f63.md', '.github/workflows/validate.yml', 'corpora/PROVENANCE.md', 'corpora/corpus-index.md', 'taxonomy/attack-index.md', 'taxonomy/attack-tactics.md', 'taxonomy/crosswalk-attack-cwe-capec.md', 'taxonomy/crosswalk-owasp-wstg.md', 'taxonomy/cwe-index.md', 'techniques/smart-contract/SWC-105.md', 'techniques/smart-contract/SWC-107.md', 'techniques/web/WSTG-ATHZ-01.md', 'techniques/web/WSTG-INPV-01.md', 'techniques/web/WSTG-INPV-05.md'] | prompt: gate/adversary-review/haiku-55@3 (langfuse) | caller: unknown\r\n\r\nThe staged change is documentation, taxonomy tables, CI YAML, and six dossier frontmatters, so I checked it for broken references and internal consistency rather than runtime behaviour.\r\n\r\n**`.colibri_reviews/.github__workflows__validate.yml__process__11070f63.md`:** This is the arc's diagnosis. Its claims about the round-1 URL change, the round-2 PROVENANCE hash scoping, and the round-3 CWE-798 and ATHZ-01 tier fixes all match the diff bytes. Its `validated 723 dossiers, 0 failing` result and the `scripts/ingest_attack.py:54` line cannot be checked from the provided windows, so I did not rely on them. The text lists `techniques/index.jsonl` as part of the arc, but that file is not in the staged diff; I cannot establish a defect from that alone.\r\n\r\n**`.github/workflows/validate.yml`:** The steps are syntactically valid YAML. `tools/validate.py` and `tools/sec_kb.py` are not in the window, so I cannot confirm they exist or behave as the workflow assumes. I raise nothing on them.\r\n\r\n**`corpora/PROVENANCE.md` and `corpora/corpus-index.md`:** The tier and count claims agree with the dossiers (3 WSTG, 2 SWC, both `licence_tier` values match). The corpus-index tiers match the crosswalk classifications. Nothing contradicts the diff.\r\n\r\n**`taxonomy/attack-index.md` and `taxonomy/attack-tactics.md`:** The index rows use the same tactic vocabulary as the 14-tactic table. The visible rows show no malformed lines. I could not count all 718 rows from the truncated window, so I make no claim about the total.\r\n\r\n**`taxonomy/crosswalk-attack-cwe-capec.md`, `taxonomy/crosswalk-owasp-wstg.md`, `taxonomy/cwe-index.md`:** I checked every CWE cited in both crosswalks (CWE-20, 78, 79, 88, 89, 116, 200, 201, 284, 287, 319, 400, 434, 494, 565, 693, 798, 841, 862, 918) against `cwe-index.md`. Every one has a row, so the round-3 claim that CWE-798 was the only gap holds. CAPEC IDs were not externally verified, which the arc itself records as a residual risk.\r\n\r\n**`techniques/smart-contract/SWC-105.md` and `SWC-107.md`:** The frontmatter parses as valid YAML: quoted strings where colons appear, and flow sequences are well formed. `source.url`, `crosswalks`, and `licence_tier: yellow` are consistent with the PROVENANCE row.\r\n\r\n**`techniques/web/WSTG-ATHZ-01.md`:** The `source.url` is `https://wstg.owasp.org/latest/09-Authorization/`, matching the round-1 disposition. `licence_tier: green` is consistent with the body note that the Top 10 entry is link-only. The YAML is well formed.\r\n\r\n**`techniques/web/WSTG-INPV-01.md` and `WSTG-INPV-05.md`:** The old v4 `.html` URLs are the arc's own recorded residual risk, not a new defect. The frontmatter is well formed and the CWE and CAPEC IDs match the index.\r\n\r\nI found no defect the change introduces or enables that I can ground in the visible bytes.\r\n\r\nVERDICT: CLEAR"
+ },
+ "adjudication": {
+  "denial": "reviews/gate_20261222-122035.md",
+  "outcomes": {
+   "cleared-unedited": 2
+  },
+  "detail": ".adversary/adjudications.json"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261222-124939.md": {
+   "embedded": "7c52bf241a73245238e5930d7255793b2b3e8ef28f3cc5494ff960b5d74878de",
+   "disk": "7c52bf241a73245238e5930d7255793b2b3e8ef28f3cc5494ff960b5d74878de"
+  }
+ },
+ "mac_key_created": "2026-12-22T11:39:31",
+ "chain_prior": "d5bfc0f68cea11615ae44eef9f375b4abffa7f733a4e4197a3bf705164747305",
+ "sig_alg": "ed25519",
+ "sig_key_id": "e1d861e41bcdcfec",
+ "sig": "WA7SVQLY75p8eVmO48seTwPgos/nMGo1vT4dks2HQgY4OBETEhNjmECzBTeGt6TZjx+3ygHiTuT0jw0jKcT/Ag==",
+ "mac": "4f9b0324c3342dbd417a3755aef4caf912291cffe9c73382a276dba37d57d361"
+}
